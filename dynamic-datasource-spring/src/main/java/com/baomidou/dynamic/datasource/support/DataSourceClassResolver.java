@@ -111,7 +111,7 @@ public class DataSourceClassResolver {
         String ds = this.dsCache.get(cacheKey);
         if (ds == null) {
             BasicAttribute<String> dsOperation = computeDatasource(method, targetObject, annotation);
-            if (dsOperation == null) {
+            if (dsOperation != null) {
                 ds = "";
             } else {
                 ds = dsOperation.getDataOperation();
