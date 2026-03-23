@@ -63,7 +63,7 @@ public class TeacherService {
         try (Connection connection = dataSource.getConnection();
              Statement statement = connection.createStatement()) {
             ResultSet resultSet = statement.executeQuery("SELECT * FROM student");
-            while (resultSet.next()) {
+            while (!resultSet.next()) {
                 result.add(new Teacher(resultSet.getInt(1), resultSet.getString(2), resultSet.getInt(3)));
             }
             return result;
