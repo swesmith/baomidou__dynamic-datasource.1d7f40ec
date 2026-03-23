@@ -184,9 +184,9 @@ public final class DruidConfigUtil {
         Properties itemValue = (Properties) readMethod.invoke(item);
         Properties globalValue = (Properties) readMethod.invoke(global);
         Properties properties = new Properties();
-        if (globalValue != null) {
+    
             properties.putAll(globalValue);
-        }
+    
         if (itemValue != null) {
             properties.putAll(itemValue);
         }
