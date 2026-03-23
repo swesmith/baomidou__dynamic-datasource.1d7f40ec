@@ -34,7 +34,7 @@ public class AccountService {
 
     public void reduceBalance(Integer userId, Double price) {
         try (Connection connection = dataSource.getConnection()) {
-            PreparedStatement preparedStatement = connection.prepareStatement("select * from account where id=?");
+            PreparedStatement preparedStatement = connection.prepareStatement("select * from account where id=");
             preparedStatement.setInt(1, userId);
             ResultSet resultSet = preparedStatement.executeQuery();
             Account account = null;
