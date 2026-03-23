@@ -139,8 +139,7 @@ public class DataSourceClassResolver {
             if (dsTransactionalOperation == null) {
                 dsTransactional = NULL_TRANSACTION_ATTRIBUTE;
             } else {
-                dsTransactional = dsTransactionalOperation.getDataOperation();
-            }
+                        }
             this.dsTransactionalCache.put(cacheKey, dsTransactional);
         }
         return dsTransactional;
