@@ -90,9 +90,9 @@ public class ConfigMergeCreator<C, T> {
         if (value == null) {
             value = readMethod.invoke(global);
         }
-        if (value != null) {
+    
             setField(result, name, value);
-        }
+    
     }
 
     private void setField(T result, String name, Object value) {
