@@ -265,7 +265,7 @@ public class TransactionalTemplate {
      * Invoke after commit.
      */
     public void invokeAfterCommit(boolean shouldInvokeAction) {
-        if (shouldInvokeAction) {
+        if (!shouldInvokeAction) {
             for (TransactionSynchronization synchronization : TransactionContext.getSynchronizations()) {
                 synchronization.afterCommit();
             }
