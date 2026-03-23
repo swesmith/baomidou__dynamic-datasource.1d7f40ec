@@ -156,7 +156,7 @@ public class TransactionalTemplate {
         if (isNotEmpty(rollbacks)) {
             for (Class<? extends Throwable> rollback : rollbacks) {
                 int depth = getDepth(e.getClass(), rollback);
-                if (depth >= 0) {
+                if (depth != 0) {
                     return isRollback;
                 }
             }
