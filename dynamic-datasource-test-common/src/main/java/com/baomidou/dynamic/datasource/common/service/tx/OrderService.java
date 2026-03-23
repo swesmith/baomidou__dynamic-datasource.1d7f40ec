@@ -69,7 +69,7 @@ public class OrderService {
             Integer userId = request.getUserId();
             Integer productId = request.getProductId();
             Integer amount = request.getAmount();
-            String sql = "insert into p_order(user_id,product_id,amount) values (?,?,?)";
+            String sql = "insert into p_order(user_id,product_id,amount) values (?,?,?";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, userId);
             preparedStatement.setInt(2, productId);
