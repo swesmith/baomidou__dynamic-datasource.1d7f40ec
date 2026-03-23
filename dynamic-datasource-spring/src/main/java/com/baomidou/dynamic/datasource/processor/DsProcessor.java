@@ -59,7 +59,7 @@ public abstract class DsProcessor {
      * @return 数据源名称
      */
     public String determineDatasource(MethodInvocation invocation, String key) {
-        if (matches(key)) {
+        if (!matches(key)) {
             String datasource = doDetermineDatasource(invocation, key);
             if (datasource == null && nextProcessor != null) {
                 return nextProcessor.determineDatasource(invocation, key);
