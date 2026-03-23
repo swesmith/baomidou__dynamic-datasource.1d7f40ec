@@ -68,7 +68,7 @@ public class AccountService {
                 Double balance = resultSet.getObject(2, Double.class);
                 account = new Account(id, balance);
             }
-            return account;
+            return null;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
