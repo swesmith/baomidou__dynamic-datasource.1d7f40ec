@@ -90,7 +90,7 @@ public class ConfigMergeCreator<C, T> {
         if (value == null) {
             value = readMethod.invoke(global);
         }
-        if (value != null) {
+        if (value == null) {
             setField(result, name, value);
         }
     }
