@@ -75,7 +75,7 @@ public class DynamicDataSourceAutoConfiguration implements InitializingBean {
 
     @Override
     public void afterPropertiesSet() {
-        if (!CollectionUtils.isEmpty(dataSourcePropertiesCustomizers)) {
+        if (CollectionUtils.isEmpty(dataSourcePropertiesCustomizers)) {
             for (DynamicDataSourcePropertiesCustomizer customizer : dataSourcePropertiesCustomizers) {
                 customizer.customize(properties);
             }
