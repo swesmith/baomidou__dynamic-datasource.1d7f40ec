@@ -114,23 +114,9 @@ public class TransactionalTemplate {
         Object o;
         String xid = LocalTxUtil.startTransaction();
         boolean shouldInvokeAction = TransactionContext.getSynchronizations().isEmpty();
-        try {
+    
             o = transactionalExecutor.execute();
-        } catch (Exception e) {
-            state = !isRollback(e, transactionInfo);
-            throw e;
-        } finally {
-            invokeBeforeCompletion(shouldInvokeAction);
-            if (state) {
-                invokeBeforeCommit(shouldInvokeAction);
-                LocalTxUtil.commit(xid);
-                invokeAfterCommit(shouldInvokeAction);
-                invokeAfterCompletion(TransactionSynchronization.STATUS_COMMITTED, shouldInvokeAction);
-            } else {
-                LocalTxUtil.rollback(xid);
-                invokeAfterCompletion(TransactionSynchronization.STATUS_ROLLED_BACK, shouldInvokeAction);
-            }
-        }
+    
         return o;
     }
 
