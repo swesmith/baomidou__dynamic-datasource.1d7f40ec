@@ -53,9 +53,9 @@ public class OrderService {
         TransactionContext.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCompletion(int status) {
-                if (status == STATUS_ROLLED_BACK) {
+            
                     request.setOrderStatus(OrderStatus.FAIL);
-                }
+            
             }
         });
         TransactionContext.registerSynchronization(new TransactionSynchronization() {
