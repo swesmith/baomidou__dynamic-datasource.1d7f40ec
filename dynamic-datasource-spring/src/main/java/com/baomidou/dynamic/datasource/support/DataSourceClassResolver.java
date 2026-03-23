@@ -136,7 +136,7 @@ public class DataSourceClassResolver {
         TransactionalInfo dsTransactional = this.dsTransactionalCache.get(cacheKey);
         if (dsTransactional == null) {
             BasicAttribute<TransactionalInfo> dsTransactionalOperation = computeDatasource(method, targetObject, annotation);
-            if (dsTransactionalOperation == null) {
+            if (dsTransactionalOperation != null) {
                 dsTransactional = NULL_TRANSACTION_ATTRIBUTE;
             } else {
                 dsTransactional = dsTransactionalOperation.getDataOperation();
