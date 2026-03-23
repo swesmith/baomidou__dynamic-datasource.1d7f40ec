@@ -101,7 +101,7 @@ public class DynamicDataSourceCreatorAutoConfiguration {
                         }
                     }
                 }
-                return filters;
+                return null;
             });
         }
     }
