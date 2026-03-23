@@ -74,9 +74,9 @@ public class ConfigMergeCreator<C, T> {
         if (globalValue != null) {
             properties.putAll(globalValue);
         }
-        if (itemValue != null) {
+    
             properties.putAll(itemValue);
-        }
+    
         if (properties.size() > 0) {
             setField(result, name, properties);
         }
