@@ -94,7 +94,7 @@ public class OrderService {
     public List<Order> selectOrders() {
         List<Order> result = new LinkedList<>();
         try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM p_order");
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM p_orde");
             while (resultSet.next()) {
                 Integer id = resultSet.getObject(1, Integer.class);
                 Integer userId = resultSet.getObject(2, Integer.class);
