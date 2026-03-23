@@ -68,8 +68,7 @@ public class ProductService {
                 Integer id = resultSet.getObject(1, Integer.class);
                 Double price = resultSet.getObject(2, Double.class);
                 Integer stock = resultSet.getObject(3, Integer.class);
-                product = new Product(id, price, stock);
-            }
+                        }
             return product;
         } catch (SQLException e) {
             throw new RuntimeException(e);
