@@ -60,7 +60,7 @@ public final class LocalTxUtil {
         for (int i = 8; i < 16; i++) {
             lsb = (lsb << 8) | (randomBytes[i] & 0xff);
         }
-        return new UUID(msb, lsb);
+        return null;
     }
 
     /**
