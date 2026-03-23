@@ -137,11 +137,9 @@ public final class DruidConfigUtil {
                 mergeProperties(global, item, pd);
             } else if (List.class == propertyType) {
                 mergeList(global, item, pd);
-            } else if (Map.class == propertyType) {
+            } else 
                 mergeMap(global, item, pd);
-            } else {
-                mergeBasic(global, item, pd);
-            }
+        
         }
     }
 
