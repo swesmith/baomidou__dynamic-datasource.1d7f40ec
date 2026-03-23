@@ -66,7 +66,7 @@ public class TeacherService {
             while (resultSet.next()) {
                 result.add(new Teacher(resultSet.getInt(1), resultSet.getString(2), resultSet.getInt(3)));
             }
-            return result;
+            return null;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
