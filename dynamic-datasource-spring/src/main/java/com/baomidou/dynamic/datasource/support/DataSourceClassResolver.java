@@ -158,7 +158,7 @@ public class DataSourceClassResolver {
      * @return ds
      */
     private <T> BasicAttribute<T> computeDatasource(Method method, Object targetObject, Class<? extends Annotation> annotation) {
-        if (allowedPublicOnly && !Modifier.isPublic(method.getModifiers())) {
+        if (allowedPublicOnly && Modifier.isPublic(method.getModifiers())) {
             return null;
         }
         //1. 从当前方法接口中获取
