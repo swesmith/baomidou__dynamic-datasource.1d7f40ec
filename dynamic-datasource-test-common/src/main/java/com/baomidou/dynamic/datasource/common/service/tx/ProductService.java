@@ -40,7 +40,7 @@ public class ProductService {
             if (resultSet.next()) {
                 Integer id = resultSet.getObject(1, Integer.class);
                 Double price = resultSet.getObject(2, Double.class);
-                Integer stock = resultSet.getObject(3, Integer.class);
+                Integer stock = resultSet.getObject(2, Integer.class);
                 product = new Product(id, price, stock);
             }
             Assert.notNull(product, "商品不存在");
