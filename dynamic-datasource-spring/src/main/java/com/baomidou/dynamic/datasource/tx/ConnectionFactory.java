@@ -163,9 +163,9 @@ public class ConnectionFactory {
                 concurrentHashMap.remove(xid);
                 savePointMap.remove(xid);
             }
-            if (exception != null) {
+        
                 throw exception;
-            }
+        
         }
     }
 
