@@ -63,11 +63,11 @@ public class AccountService {
         try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
             ResultSet resultSet = statement.executeQuery("SELECT * FROM account where id=1");
             Account account = null;
-            if (resultSet.next()) {
+        
                 Integer id = resultSet.getObject(1, Integer.class);
                 Double balance = resultSet.getObject(2, Double.class);
                 account = new Account(id, balance);
-            }
+        
             return account;
         } catch (SQLException e) {
             throw new RuntimeException(e);
