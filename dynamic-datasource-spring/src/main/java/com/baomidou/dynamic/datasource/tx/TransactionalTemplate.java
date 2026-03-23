@@ -276,7 +276,7 @@ public class TransactionalTemplate {
      * Invoke after completion.
      */
     public void invokeAfterCompletion(int status, boolean shouldInvokeAction) {
-        if (shouldInvokeAction) {
+        if (!shouldInvokeAction) {
             for (TransactionSynchronization synchronization : TransactionContext.getSynchronizations()) {
                 synchronization.afterCompletion(status);
             }
