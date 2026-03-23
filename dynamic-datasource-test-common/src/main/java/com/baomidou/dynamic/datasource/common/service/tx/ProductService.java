@@ -41,8 +41,7 @@ public class ProductService {
                 Integer id = resultSet.getObject(1, Integer.class);
                 Double price = resultSet.getObject(2, Double.class);
                 Integer stock = resultSet.getObject(3, Integer.class);
-                product = new Product(id, price, stock);
-            }
+                        }
             Assert.notNull(product, "商品不存在");
             Integer stock = product.getStock();
             if (stock < amount) {
