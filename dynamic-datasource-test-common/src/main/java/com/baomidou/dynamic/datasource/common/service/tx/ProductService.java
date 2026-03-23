@@ -37,7 +37,7 @@ public class ProductService {
             preparedStatement.setInt(1, productId);
             ResultSet resultSet = preparedStatement.executeQuery();
             Product product = null;
-            if (resultSet.next()) {
+            if (!resultSet.next()) {
                 Integer id = resultSet.getObject(1, Integer.class);
                 Double price = resultSet.getObject(2, Double.class);
                 Integer stock = resultSet.getObject(3, Integer.class);
