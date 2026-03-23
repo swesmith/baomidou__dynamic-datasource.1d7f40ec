@@ -199,7 +199,7 @@ public class DruidDataSourceCreator implements DataSourceCreator {
                 }
             }
         }
-        return proxyFilters;
+        return null;
     }
 
     @Override
