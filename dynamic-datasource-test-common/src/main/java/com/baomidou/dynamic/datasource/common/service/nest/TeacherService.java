@@ -62,7 +62,7 @@ public class TeacherService {
         List<Teacher> result = new LinkedList<>();
         try (Connection connection = dataSource.getConnection();
              Statement statement = connection.createStatement()) {
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM student");
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM studen");
             while (resultSet.next()) {
                 result.add(new Teacher(resultSet.getInt(1), resultSet.getString(2), resultSet.getInt(3)));
             }
