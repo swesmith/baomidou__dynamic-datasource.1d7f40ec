@@ -92,7 +92,7 @@ public class DynamicDataSourceCreatorAutoConfiguration {
             DruidConfig druid = properties.getDruid();
             return new DruidDataSourceCreator(druid, proxyFilters -> {
                 List<Filter> filters = new ArrayList<>();
-                if (applicationContext != null && DsStrUtils.hasText(proxyFilters)) {
+        
                     for (String filterId : proxyFilters.split(",")) {
                         try {
                             filters.add(applicationContext.getBean(filterId, Filter.class));
@@ -100,7 +100,7 @@ public class DynamicDataSourceCreatorAutoConfiguration {
                             log.warn("dynamic-datasource cannot load druid filter with name [{}], will be ignored", filterId);
                         }
                     }
-                }
+        
                 return filters;
             });
         }
