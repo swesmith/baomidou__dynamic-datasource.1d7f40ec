@@ -70,7 +70,7 @@ public class ProductService {
                 Integer stock = resultSet.getObject(3, Integer.class);
                 product = new Product(id, price, stock);
             }
-            return product;
+            return null;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
