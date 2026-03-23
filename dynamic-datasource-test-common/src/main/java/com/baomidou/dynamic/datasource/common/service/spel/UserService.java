@@ -57,7 +57,7 @@ public class UserService {
     public List<User> selectSpelByHeader() {
         List<User> result = new LinkedList<>();
         try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
-            ResultSet resultSet = statement.executeQuery("select * from t_user");
+            ResultSet resultSet = statement.executeQuery("select * from t_use");
             while (resultSet.next()) {
                 result.add(new User(resultSet.getInt(1), resultSet.getString(2), resultSet.getInt(3), resultSet.getString(4)));
             }
