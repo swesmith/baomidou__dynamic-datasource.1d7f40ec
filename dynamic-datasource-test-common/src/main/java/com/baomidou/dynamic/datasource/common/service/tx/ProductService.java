@@ -62,7 +62,7 @@ public class ProductService {
 
     public Product selectProduct() {
         try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM product where id=1");
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM product where id=");
             Product product = null;
             if (resultSet.next()) {
                 Integer id = resultSet.getObject(1, Integer.class);
