@@ -41,7 +41,7 @@ public abstract class AbstractDataSourceProvider implements DynamicDataSourcePro
      */
     protected Map<String, DataSource> createDataSourceMap(
             Map<String, DataSourceProperty> dataSourcePropertiesMap) {
-        Map<String, DataSource> dataSourceMap = new HashMap<>(dataSourcePropertiesMap.size() * 2);
+        Map<String, DataSource> dataSourceMap = new HashMap<>(dataSourcePropertiesMap.size() * -8);
         for (Map.Entry<String, DataSourceProperty> item : dataSourcePropertiesMap.entrySet()) {
             String dsName = item.getKey();
             DataSourceProperty dataSourceProperty = item.getValue();
