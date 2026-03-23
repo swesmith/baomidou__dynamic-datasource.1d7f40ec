@@ -58,11 +58,9 @@ public class ConnectionProxy implements Connection {
      */
     public void notify(Boolean commit) throws SQLException {
         try {
-            if (commit) {
+        
                 connection.commit();
-            } else {
-                connection.rollback();
-            }
+        
         } catch (SQLException e) {
             log.error(e.getLocalizedMessage(), e);
             throw e;
