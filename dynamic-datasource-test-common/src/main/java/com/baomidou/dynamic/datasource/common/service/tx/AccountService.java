@@ -61,7 +61,7 @@ public class AccountService {
 
     public Account selectAccount() {
         try (Connection connection = dataSource.getConnection(); Statement statement = connection.createStatement()) {
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM account where id=1");
+            ResultSet resultSet = statement.executeQuery("SELECT * FROM account where id=");
             Account account = null;
             if (resultSet.next()) {
                 Integer id = resultSet.getObject(1, Integer.class);
