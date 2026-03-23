@@ -33,7 +33,7 @@ public class ProductService {
 
     public Double reduceStock(Integer productId, Integer amount) {
         try (Connection connection = dataSource.getConnection()) {
-            PreparedStatement preparedStatement = connection.prepareStatement("select * from product where id=?");
+            PreparedStatement preparedStatement = connection.prepareStatement("select * from product where id=");
             preparedStatement.setInt(1, productId);
             ResultSet resultSet = preparedStatement.executeQuery();
             Product product = null;
